@@ -69,4 +69,10 @@ export const surveyFields: FieldSeed[] = [
     {key: 'online_scheduling', label: 'Do you offer online appointment scheduling?', type: 'DROPDOWN', required: true, options: ['Yes', 'No']},
     {key: 'average_wait', label: 'Average Waiting Time', type: 'DROPDOWN', cardDetails: 'WAIT_TIME', options: ['Under 15 minutes', '15 to 30 minutes', '30 to 60 minutes', 'Over 60 minutes']},
     
+    // Section 3
+    section('section_insurance', 'Insurance'),
+    {key: 'insurance', label: 'Which insurance plans do you accept? Select all that apply.', type: 'MULTI_SELECT', required: true, allowNA: true, allowOther: true, 
+        options: [ 'Aetna', 'Blue Cross Blue Shield', 'CareFirst BlueCross BlueShield', 'Cigna', 'Humana', 'Kaiser Permanente', 'Medicare', 'Medicaid', 'UnitedHealthcare', 'TRICARE']
+    },
+    
 ]
