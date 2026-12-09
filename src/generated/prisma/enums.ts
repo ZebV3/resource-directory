@@ -43,7 +43,9 @@ export const FieldType = {
   MULTI_SELECT: 'MULTI_SELECT',
   DROPDOWN: 'DROPDOWN',
   TIME: 'TIME',
-  IMAGE: 'IMAGE'
+  IMAGE: 'IMAGE',
+  SECTION_HEADING: 'SECTION_HEADING',
+  DAY_OF_WEEK: 'DAY_OF_WEEK'
 } as const
 
 export type FieldType = (typeof FieldType)[keyof typeof FieldType]
@@ -70,7 +72,8 @@ export const CardDetails = {
   STATUS: 'STATUS',
   AGE_RANGE: 'AGE_RANGE',
   WAIT_TIME: 'WAIT_TIME',
-  DISTANCE: 'DISTANCE'
+  DISTANCE: 'DISTANCE',
+  IMAGE: 'IMAGE'
 } as const
 
 export type CardDetails = (typeof CardDetails)[keyof typeof CardDetails]

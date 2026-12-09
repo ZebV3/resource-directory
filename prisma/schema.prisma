@@ -30,6 +30,7 @@ enum FieldType {
     TIME
     IMAGE
     SECTION_HEADING
+    DAY_OF_WEEK
 }
 enum ResponseStatus {
     PENDING
@@ -49,6 +50,7 @@ enum CardDetails {
     AGE_RANGE
     WAIT_TIME
     DISTANCE
+    IMAGE
 }
 
 model Admin {
@@ -104,11 +106,21 @@ model SurveyField {
     type FieldType
     label String
     required Boolean @default(false)
+    allowNA Boolean @default(false)
     cardDetails CardDetails @default(EMPTY)
     position Int
     placeholder String?
     surveyId String
     survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+    options SurveyFieldOption[]
+}
+model SurveyFieldOption {
+    id String @id @default(cuid())
+    label String
+    position Int
+    fieldId String
+    Field SurveyField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
 }
 model SurveyVersion {
     id String @id @default(cuid())
