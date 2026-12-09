@@ -55,7 +55,12 @@ export const ModelName = {
   AdminInvite: 'AdminInvite',
   Notification: 'Notification',
   Survey: 'Survey',
-  SurveyField: 'SurveyField'
+  SurveyField: 'SurveyField',
+  SurveyFieldOption: 'SurveyFieldOption',
+  SurveyVersion: 'SurveyVersion',
+  SurveyResponse: 'SurveyResponse',
+  Category: 'Category',
+  Resource: 'Resource'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -132,6 +137,8 @@ export const SurveyFieldScalarFieldEnum = {
   type: 'type',
   label: 'label',
   required: 'required',
+  allowNA: 'allowNA',
+  allowOther: 'allowOther',
   cardDetails: 'cardDetails',
   position: 'position',
   placeholder: 'placeholder',
@@ -141,12 +148,79 @@ export const SurveyFieldScalarFieldEnum = {
 export type SurveyFieldScalarFieldEnum = (typeof SurveyFieldScalarFieldEnum)[keyof typeof SurveyFieldScalarFieldEnum]
 
 
+export const SurveyFieldOptionScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  position: 'position',
+  fieldId: 'fieldId'
+} as const
+
+export type SurveyFieldOptionScalarFieldEnum = (typeof SurveyFieldOptionScalarFieldEnum)[keyof typeof SurveyFieldOptionScalarFieldEnum]
+
+
+export const SurveyVersionScalarFieldEnum = {
+  id: 'id',
+  version: 'version',
+  versionDefinition: 'versionDefinition',
+  createdAt: 'createdAt',
+  surveyId: 'surveyId'
+} as const
+
+export type SurveyVersionScalarFieldEnum = (typeof SurveyVersionScalarFieldEnum)[keyof typeof SurveyVersionScalarFieldEnum]
+
+
+export const SurveyResponseScalarFieldEnum = {
+  id: 'id',
+  answers: 'answers',
+  imageUrl: 'imageUrl',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  surveyId: 'surveyId',
+  reviewedById: 'reviewedById',
+  versionId: 'versionId'
+} as const
+
+export type SurveyResponseScalarFieldEnum = (typeof SurveyResponseScalarFieldEnum)[keyof typeof SurveyResponseScalarFieldEnum]
+
+
+export const CategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const ResourceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  address: 'address',
+  imageUrl: 'imageUrl',
+  answers: 'answers',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  versionId: 'versionId',
+  surveyResponseId: 'surveyResponseId'
+} as const
+
+export type ResourceScalarFieldEnum = (typeof ResourceScalarFieldEnum)[keyof typeof ResourceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -163,4 +237,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

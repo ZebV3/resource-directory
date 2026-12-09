@@ -40,6 +40,8 @@ export type SurveyFieldMinAggregateOutputType = {
   type: $Enums.FieldType | null
   label: string | null
   required: boolean | null
+  allowNA: boolean | null
+  allowOther: boolean | null
   cardDetails: $Enums.CardDetails | null
   position: number | null
   placeholder: string | null
@@ -52,6 +54,8 @@ export type SurveyFieldMaxAggregateOutputType = {
   type: $Enums.FieldType | null
   label: string | null
   required: boolean | null
+  allowNA: boolean | null
+  allowOther: boolean | null
   cardDetails: $Enums.CardDetails | null
   position: number | null
   placeholder: string | null
@@ -64,6 +68,8 @@ export type SurveyFieldCountAggregateOutputType = {
   type: number
   label: number
   required: number
+  allowNA: number
+  allowOther: number
   cardDetails: number
   position: number
   placeholder: number
@@ -86,6 +92,8 @@ export type SurveyFieldMinAggregateInputType = {
   type?: true
   label?: true
   required?: true
+  allowNA?: true
+  allowOther?: true
   cardDetails?: true
   position?: true
   placeholder?: true
@@ -98,6 +106,8 @@ export type SurveyFieldMaxAggregateInputType = {
   type?: true
   label?: true
   required?: true
+  allowNA?: true
+  allowOther?: true
   cardDetails?: true
   position?: true
   placeholder?: true
@@ -110,6 +120,8 @@ export type SurveyFieldCountAggregateInputType = {
   type?: true
   label?: true
   required?: true
+  allowNA?: true
+  allowOther?: true
   cardDetails?: true
   position?: true
   placeholder?: true
@@ -209,6 +221,8 @@ export type SurveyFieldGroupByOutputType = {
   type: $Enums.FieldType
   label: string
   required: boolean
+  allowNA: boolean
+  allowOther: boolean
   cardDetails: $Enums.CardDetails
   position: number
   placeholder: string | null
@@ -244,11 +258,14 @@ export type SurveyFieldWhereInput = {
   type?: Prisma.EnumFieldTypeFilter<"SurveyField"> | $Enums.FieldType
   label?: Prisma.StringFilter<"SurveyField"> | string
   required?: Prisma.BoolFilter<"SurveyField"> | boolean
+  allowNA?: Prisma.BoolFilter<"SurveyField"> | boolean
+  allowOther?: Prisma.BoolFilter<"SurveyField"> | boolean
   cardDetails?: Prisma.EnumCardDetailsFilter<"SurveyField"> | $Enums.CardDetails
   position?: Prisma.IntFilter<"SurveyField"> | number
   placeholder?: Prisma.StringNullableFilter<"SurveyField"> | string | null
   surveyId?: Prisma.StringFilter<"SurveyField"> | string
   survey?: Prisma.XOR<Prisma.SurveyScalarRelationFilter, Prisma.SurveyWhereInput>
+  options?: Prisma.SurveyFieldOptionListRelationFilter
 }
 
 export type SurveyFieldOrderByWithRelationInput = {
@@ -257,11 +274,14 @@ export type SurveyFieldOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   label?: Prisma.SortOrder
   required?: Prisma.SortOrder
+  allowNA?: Prisma.SortOrder
+  allowOther?: Prisma.SortOrder
   cardDetails?: Prisma.SortOrder
   position?: Prisma.SortOrder
   placeholder?: Prisma.SortOrderInput | Prisma.SortOrder
   surveyId?: Prisma.SortOrder
   survey?: Prisma.SurveyOrderByWithRelationInput
+  options?: Prisma.SurveyFieldOptionOrderByRelationAggregateInput
 }
 
 export type SurveyFieldWhereUniqueInput = Prisma.AtLeast<{
@@ -273,11 +293,14 @@ export type SurveyFieldWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.EnumFieldTypeFilter<"SurveyField"> | $Enums.FieldType
   label?: Prisma.StringFilter<"SurveyField"> | string
   required?: Prisma.BoolFilter<"SurveyField"> | boolean
+  allowNA?: Prisma.BoolFilter<"SurveyField"> | boolean
+  allowOther?: Prisma.BoolFilter<"SurveyField"> | boolean
   cardDetails?: Prisma.EnumCardDetailsFilter<"SurveyField"> | $Enums.CardDetails
   position?: Prisma.IntFilter<"SurveyField"> | number
   placeholder?: Prisma.StringNullableFilter<"SurveyField"> | string | null
   surveyId?: Prisma.StringFilter<"SurveyField"> | string
   survey?: Prisma.XOR<Prisma.SurveyScalarRelationFilter, Prisma.SurveyWhereInput>
+  options?: Prisma.SurveyFieldOptionListRelationFilter
 }, "id">
 
 export type SurveyFieldOrderByWithAggregationInput = {
@@ -286,6 +309,8 @@ export type SurveyFieldOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   label?: Prisma.SortOrder
   required?: Prisma.SortOrder
+  allowNA?: Prisma.SortOrder
+  allowOther?: Prisma.SortOrder
   cardDetails?: Prisma.SortOrder
   position?: Prisma.SortOrder
   placeholder?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -306,6 +331,8 @@ export type SurveyFieldScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumFieldTypeWithAggregatesFilter<"SurveyField"> | $Enums.FieldType
   label?: Prisma.StringWithAggregatesFilter<"SurveyField"> | string
   required?: Prisma.BoolWithAggregatesFilter<"SurveyField"> | boolean
+  allowNA?: Prisma.BoolWithAggregatesFilter<"SurveyField"> | boolean
+  allowOther?: Prisma.BoolWithAggregatesFilter<"SurveyField"> | boolean
   cardDetails?: Prisma.EnumCardDetailsWithAggregatesFilter<"SurveyField"> | $Enums.CardDetails
   position?: Prisma.IntWithAggregatesFilter<"SurveyField"> | number
   placeholder?: Prisma.StringNullableWithAggregatesFilter<"SurveyField"> | string | null
@@ -318,10 +345,13 @@ export type SurveyFieldCreateInput = {
   type: $Enums.FieldType
   label: string
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: $Enums.CardDetails
   position: number
   placeholder?: string | null
   survey: Prisma.SurveyCreateNestedOneWithoutFieldsInput
+  options?: Prisma.SurveyFieldOptionCreateNestedManyWithoutFieldInput
 }
 
 export type SurveyFieldUncheckedCreateInput = {
@@ -330,10 +360,13 @@ export type SurveyFieldUncheckedCreateInput = {
   type: $Enums.FieldType
   label: string
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: $Enums.CardDetails
   position: number
   placeholder?: string | null
   surveyId: string
+  options?: Prisma.SurveyFieldOptionUncheckedCreateNestedManyWithoutFieldInput
 }
 
 export type SurveyFieldUpdateInput = {
@@ -342,10 +375,13 @@ export type SurveyFieldUpdateInput = {
   type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
   label?: Prisma.StringFieldUpdateOperationsInput | string
   required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
   position?: Prisma.IntFieldUpdateOperationsInput | number
   placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   survey?: Prisma.SurveyUpdateOneRequiredWithoutFieldsNestedInput
+  options?: Prisma.SurveyFieldOptionUpdateManyWithoutFieldNestedInput
 }
 
 export type SurveyFieldUncheckedUpdateInput = {
@@ -354,10 +390,13 @@ export type SurveyFieldUncheckedUpdateInput = {
   type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
   label?: Prisma.StringFieldUpdateOperationsInput | string
   required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
   position?: Prisma.IntFieldUpdateOperationsInput | number
   placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   surveyId?: Prisma.StringFieldUpdateOperationsInput | string
+  options?: Prisma.SurveyFieldOptionUncheckedUpdateManyWithoutFieldNestedInput
 }
 
 export type SurveyFieldCreateManyInput = {
@@ -366,6 +405,8 @@ export type SurveyFieldCreateManyInput = {
   type: $Enums.FieldType
   label: string
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: $Enums.CardDetails
   position: number
   placeholder?: string | null
@@ -378,6 +419,8 @@ export type SurveyFieldUpdateManyMutationInput = {
   type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
   label?: Prisma.StringFieldUpdateOperationsInput | string
   required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
   position?: Prisma.IntFieldUpdateOperationsInput | number
   placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -389,6 +432,8 @@ export type SurveyFieldUncheckedUpdateManyInput = {
   type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
   label?: Prisma.StringFieldUpdateOperationsInput | string
   required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
   position?: Prisma.IntFieldUpdateOperationsInput | number
   placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -411,6 +456,8 @@ export type SurveyFieldCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   label?: Prisma.SortOrder
   required?: Prisma.SortOrder
+  allowNA?: Prisma.SortOrder
+  allowOther?: Prisma.SortOrder
   cardDetails?: Prisma.SortOrder
   position?: Prisma.SortOrder
   placeholder?: Prisma.SortOrder
@@ -427,6 +474,8 @@ export type SurveyFieldMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   label?: Prisma.SortOrder
   required?: Prisma.SortOrder
+  allowNA?: Prisma.SortOrder
+  allowOther?: Prisma.SortOrder
   cardDetails?: Prisma.SortOrder
   position?: Prisma.SortOrder
   placeholder?: Prisma.SortOrder
@@ -439,6 +488,8 @@ export type SurveyFieldMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   label?: Prisma.SortOrder
   required?: Prisma.SortOrder
+  allowNA?: Prisma.SortOrder
+  allowOther?: Prisma.SortOrder
   cardDetails?: Prisma.SortOrder
   position?: Prisma.SortOrder
   placeholder?: Prisma.SortOrder
@@ -447,6 +498,11 @@ export type SurveyFieldMinOrderByAggregateInput = {
 
 export type SurveyFieldSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
+}
+
+export type SurveyFieldScalarRelationFilter = {
+  is?: Prisma.SurveyFieldWhereInput
+  isNot?: Prisma.SurveyFieldWhereInput
 }
 
 export type SurveyFieldCreateNestedManyWithoutSurveyInput = {
@@ -511,15 +567,32 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type SurveyFieldCreateNestedOneWithoutOptionsInput = {
+  create?: Prisma.XOR<Prisma.SurveyFieldCreateWithoutOptionsInput, Prisma.SurveyFieldUncheckedCreateWithoutOptionsInput>
+  connectOrCreate?: Prisma.SurveyFieldCreateOrConnectWithoutOptionsInput
+  connect?: Prisma.SurveyFieldWhereUniqueInput
+}
+
+export type SurveyFieldUpdateOneRequiredWithoutOptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.SurveyFieldCreateWithoutOptionsInput, Prisma.SurveyFieldUncheckedCreateWithoutOptionsInput>
+  connectOrCreate?: Prisma.SurveyFieldCreateOrConnectWithoutOptionsInput
+  upsert?: Prisma.SurveyFieldUpsertWithoutOptionsInput
+  connect?: Prisma.SurveyFieldWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SurveyFieldUpdateToOneWithWhereWithoutOptionsInput, Prisma.SurveyFieldUpdateWithoutOptionsInput>, Prisma.SurveyFieldUncheckedUpdateWithoutOptionsInput>
+}
+
 export type SurveyFieldCreateWithoutSurveyInput = {
   id?: string
   key: string
   type: $Enums.FieldType
   label: string
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: $Enums.CardDetails
   position: number
   placeholder?: string | null
+  options?: Prisma.SurveyFieldOptionCreateNestedManyWithoutFieldInput
 }
 
 export type SurveyFieldUncheckedCreateWithoutSurveyInput = {
@@ -528,9 +601,12 @@ export type SurveyFieldUncheckedCreateWithoutSurveyInput = {
   type: $Enums.FieldType
   label: string
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: $Enums.CardDetails
   position: number
   placeholder?: string | null
+  options?: Prisma.SurveyFieldOptionUncheckedCreateNestedManyWithoutFieldInput
 }
 
 export type SurveyFieldCreateOrConnectWithoutSurveyInput = {
@@ -568,10 +644,84 @@ export type SurveyFieldScalarWhereInput = {
   type?: Prisma.EnumFieldTypeFilter<"SurveyField"> | $Enums.FieldType
   label?: Prisma.StringFilter<"SurveyField"> | string
   required?: Prisma.BoolFilter<"SurveyField"> | boolean
+  allowNA?: Prisma.BoolFilter<"SurveyField"> | boolean
+  allowOther?: Prisma.BoolFilter<"SurveyField"> | boolean
   cardDetails?: Prisma.EnumCardDetailsFilter<"SurveyField"> | $Enums.CardDetails
   position?: Prisma.IntFilter<"SurveyField"> | number
   placeholder?: Prisma.StringNullableFilter<"SurveyField"> | string | null
   surveyId?: Prisma.StringFilter<"SurveyField"> | string
+}
+
+export type SurveyFieldCreateWithoutOptionsInput = {
+  id?: string
+  key: string
+  type: $Enums.FieldType
+  label: string
+  required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
+  cardDetails?: $Enums.CardDetails
+  position: number
+  placeholder?: string | null
+  survey: Prisma.SurveyCreateNestedOneWithoutFieldsInput
+}
+
+export type SurveyFieldUncheckedCreateWithoutOptionsInput = {
+  id?: string
+  key: string
+  type: $Enums.FieldType
+  label: string
+  required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
+  cardDetails?: $Enums.CardDetails
+  position: number
+  placeholder?: string | null
+  surveyId: string
+}
+
+export type SurveyFieldCreateOrConnectWithoutOptionsInput = {
+  where: Prisma.SurveyFieldWhereUniqueInput
+  create: Prisma.XOR<Prisma.SurveyFieldCreateWithoutOptionsInput, Prisma.SurveyFieldUncheckedCreateWithoutOptionsInput>
+}
+
+export type SurveyFieldUpsertWithoutOptionsInput = {
+  update: Prisma.XOR<Prisma.SurveyFieldUpdateWithoutOptionsInput, Prisma.SurveyFieldUncheckedUpdateWithoutOptionsInput>
+  create: Prisma.XOR<Prisma.SurveyFieldCreateWithoutOptionsInput, Prisma.SurveyFieldUncheckedCreateWithoutOptionsInput>
+  where?: Prisma.SurveyFieldWhereInput
+}
+
+export type SurveyFieldUpdateToOneWithWhereWithoutOptionsInput = {
+  where?: Prisma.SurveyFieldWhereInput
+  data: Prisma.XOR<Prisma.SurveyFieldUpdateWithoutOptionsInput, Prisma.SurveyFieldUncheckedUpdateWithoutOptionsInput>
+}
+
+export type SurveyFieldUpdateWithoutOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  survey?: Prisma.SurveyUpdateOneRequiredWithoutFieldsNestedInput
+}
+
+export type SurveyFieldUncheckedUpdateWithoutOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surveyId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SurveyFieldCreateManySurveyInput = {
@@ -580,6 +730,8 @@ export type SurveyFieldCreateManySurveyInput = {
   type: $Enums.FieldType
   label: string
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: $Enums.CardDetails
   position: number
   placeholder?: string | null
@@ -591,9 +743,12 @@ export type SurveyFieldUpdateWithoutSurveyInput = {
   type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
   label?: Prisma.StringFieldUpdateOperationsInput | string
   required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
   position?: Prisma.IntFieldUpdateOperationsInput | number
   placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.SurveyFieldOptionUpdateManyWithoutFieldNestedInput
 }
 
 export type SurveyFieldUncheckedUpdateWithoutSurveyInput = {
@@ -602,9 +757,12 @@ export type SurveyFieldUncheckedUpdateWithoutSurveyInput = {
   type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
   label?: Prisma.StringFieldUpdateOperationsInput | string
   required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
   position?: Prisma.IntFieldUpdateOperationsInput | number
   placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.SurveyFieldOptionUncheckedUpdateManyWithoutFieldNestedInput
 }
 
 export type SurveyFieldUncheckedUpdateManyWithoutSurveyInput = {
@@ -613,11 +771,42 @@ export type SurveyFieldUncheckedUpdateManyWithoutSurveyInput = {
   type?: Prisma.EnumFieldTypeFieldUpdateOperationsInput | $Enums.FieldType
   label?: Prisma.StringFieldUpdateOperationsInput | string
   required?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowNA?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOther?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cardDetails?: Prisma.EnumCardDetailsFieldUpdateOperationsInput | $Enums.CardDetails
   position?: Prisma.IntFieldUpdateOperationsInput | number
   placeholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+
+/**
+ * Count Type SurveyFieldCountOutputType
+ */
+
+export type SurveyFieldCountOutputType = {
+  options: number
+}
+
+export type SurveyFieldCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  options?: boolean | SurveyFieldCountOutputTypeCountOptionsArgs
+}
+
+/**
+ * SurveyFieldCountOutputType without action
+ */
+export type SurveyFieldCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SurveyFieldCountOutputType
+   */
+  select?: Prisma.SurveyFieldCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SurveyFieldCountOutputType without action
+ */
+export type SurveyFieldCountOutputTypeCountOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SurveyFieldOptionWhereInput
+}
 
 
 export type SurveyFieldSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -626,11 +815,15 @@ export type SurveyFieldSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   type?: boolean
   label?: boolean
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: boolean
   position?: boolean
   placeholder?: boolean
   surveyId?: boolean
   survey?: boolean | Prisma.SurveyDefaultArgs<ExtArgs>
+  options?: boolean | Prisma.SurveyField$optionsArgs<ExtArgs>
+  _count?: boolean | Prisma.SurveyFieldCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["surveyField"]>
 
 export type SurveyFieldSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -639,6 +832,8 @@ export type SurveyFieldSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   type?: boolean
   label?: boolean
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: boolean
   position?: boolean
   placeholder?: boolean
@@ -652,6 +847,8 @@ export type SurveyFieldSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   type?: boolean
   label?: boolean
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: boolean
   position?: boolean
   placeholder?: boolean
@@ -665,15 +862,19 @@ export type SurveyFieldSelectScalar = {
   type?: boolean
   label?: boolean
   required?: boolean
+  allowNA?: boolean
+  allowOther?: boolean
   cardDetails?: boolean
   position?: boolean
   placeholder?: boolean
   surveyId?: boolean
 }
 
-export type SurveyFieldOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "type" | "label" | "required" | "cardDetails" | "position" | "placeholder" | "surveyId", ExtArgs["result"]["surveyField"]>
+export type SurveyFieldOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "type" | "label" | "required" | "allowNA" | "allowOther" | "cardDetails" | "position" | "placeholder" | "surveyId", ExtArgs["result"]["surveyField"]>
 export type SurveyFieldInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   survey?: boolean | Prisma.SurveyDefaultArgs<ExtArgs>
+  options?: boolean | Prisma.SurveyField$optionsArgs<ExtArgs>
+  _count?: boolean | Prisma.SurveyFieldCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SurveyFieldIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   survey?: boolean | Prisma.SurveyDefaultArgs<ExtArgs>
@@ -686,6 +887,7 @@ export type $SurveyFieldPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "SurveyField"
   objects: {
     survey: Prisma.$SurveyPayload<ExtArgs>
+    options: Prisma.$SurveyFieldOptionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -693,6 +895,8 @@ export type $SurveyFieldPayload<ExtArgs extends runtime.Types.Extensions.Interna
     type: $Enums.FieldType
     label: string
     required: boolean
+    allowNA: boolean
+    allowOther: boolean
     cardDetails: $Enums.CardDetails
     position: number
     placeholder: string | null
@@ -1092,6 +1296,7 @@ readonly fields: SurveyFieldFieldRefs;
 export interface Prisma__SurveyFieldClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   survey<T extends Prisma.SurveyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SurveyDefaultArgs<ExtArgs>>): Prisma.Prisma__SurveyClient<runtime.Types.Result.GetResult<Prisma.$SurveyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  options<T extends Prisma.SurveyField$optionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SurveyField$optionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SurveyFieldOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1126,6 +1331,8 @@ export interface SurveyFieldFieldRefs {
   readonly type: Prisma.FieldRef<"SurveyField", 'FieldType'>
   readonly label: Prisma.FieldRef<"SurveyField", 'String'>
   readonly required: Prisma.FieldRef<"SurveyField", 'Boolean'>
+  readonly allowNA: Prisma.FieldRef<"SurveyField", 'Boolean'>
+  readonly allowOther: Prisma.FieldRef<"SurveyField", 'Boolean'>
   readonly cardDetails: Prisma.FieldRef<"SurveyField", 'CardDetails'>
   readonly position: Prisma.FieldRef<"SurveyField", 'Int'>
   readonly placeholder: Prisma.FieldRef<"SurveyField", 'String'>
@@ -1528,6 +1735,30 @@ export type SurveyFieldDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many SurveyFields to delete.
    */
   limit?: number
+}
+
+/**
+ * SurveyField.options
+ */
+export type SurveyField$optionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SurveyFieldOption
+   */
+  select?: Prisma.SurveyFieldOptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SurveyFieldOption
+   */
+  omit?: Prisma.SurveyFieldOptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SurveyFieldOptionInclude<ExtArgs> | null
+  where?: Prisma.SurveyFieldOptionWhereInput
+  orderBy?: Prisma.SurveyFieldOptionOrderByWithRelationInput | Prisma.SurveyFieldOptionOrderByWithRelationInput[]
+  cursor?: Prisma.SurveyFieldOptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SurveyFieldOptionScalarFieldEnum | Prisma.SurveyFieldOptionScalarFieldEnum[]
 }
 
 /**

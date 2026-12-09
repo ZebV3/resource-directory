@@ -200,6 +200,7 @@ export type AdminWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Admin"> | Date | string
   invitations?: Prisma.AdminInviteListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  reviews?: Prisma.SurveyResponseListRelationFilter
 }
 
 export type AdminOrderByWithRelationInput = {
@@ -212,6 +213,7 @@ export type AdminOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   invitations?: Prisma.AdminInviteOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  reviews?: Prisma.SurveyResponseOrderByRelationAggregateInput
 }
 
 export type AdminWhereUniqueInput = Prisma.AtLeast<{
@@ -227,6 +229,7 @@ export type AdminWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Admin"> | Date | string
   invitations?: Prisma.AdminInviteListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  reviews?: Prisma.SurveyResponseListRelationFilter
 }, "id" | "email">
 
 export type AdminOrderByWithAggregationInput = {
@@ -265,6 +268,7 @@ export type AdminCreateInput = {
   createdAt?: Date | string
   invitations?: Prisma.AdminInviteCreateNestedManyWithoutInvitedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutAdminInput
+  reviews?: Prisma.SurveyResponseCreateNestedManyWithoutReviewedByInput
 }
 
 export type AdminUncheckedCreateInput = {
@@ -277,6 +281,7 @@ export type AdminUncheckedCreateInput = {
   createdAt?: Date | string
   invitations?: Prisma.AdminInviteUncheckedCreateNestedManyWithoutInvitedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutAdminInput
+  reviews?: Prisma.SurveyResponseUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type AdminUpdateInput = {
@@ -289,6 +294,7 @@ export type AdminUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitations?: Prisma.AdminInviteUpdateManyWithoutInvitedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutAdminNestedInput
+  reviews?: Prisma.SurveyResponseUpdateManyWithoutReviewedByNestedInput
 }
 
 export type AdminUncheckedUpdateInput = {
@@ -301,6 +307,7 @@ export type AdminUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitations?: Prisma.AdminInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutAdminNestedInput
+  reviews?: Prisma.SurveyResponseUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type AdminCreateManyInput = {
@@ -368,6 +375,11 @@ export type AdminScalarRelationFilter = {
   isNot?: Prisma.AdminWhereInput
 }
 
+export type AdminNullableScalarRelationFilter = {
+  is?: Prisma.AdminWhereInput | null
+  isNot?: Prisma.AdminWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -412,6 +424,22 @@ export type AdminUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutNotificationsInput, Prisma.AdminUpdateWithoutNotificationsInput>, Prisma.AdminUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type AdminCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutReviewsInput, Prisma.AdminUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.AdminWhereUniqueInput
+}
+
+export type AdminUpdateOneWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminCreateWithoutReviewsInput, Prisma.AdminUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.AdminCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.AdminUpsertWithoutReviewsInput
+  disconnect?: Prisma.AdminWhereInput | boolean
+  delete?: Prisma.AdminWhereInput | boolean
+  connect?: Prisma.AdminWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUpdateToOneWithWhereWithoutReviewsInput, Prisma.AdminUpdateWithoutReviewsInput>, Prisma.AdminUncheckedUpdateWithoutReviewsInput>
+}
+
 export type AdminCreateWithoutInvitationsInput = {
   id?: string
   email: string
@@ -421,6 +449,7 @@ export type AdminCreateWithoutInvitationsInput = {
   status?: $Enums.AdminStatus
   createdAt?: Date | string
   notifications?: Prisma.NotificationCreateNestedManyWithoutAdminInput
+  reviews?: Prisma.SurveyResponseCreateNestedManyWithoutReviewedByInput
 }
 
 export type AdminUncheckedCreateWithoutInvitationsInput = {
@@ -432,6 +461,7 @@ export type AdminUncheckedCreateWithoutInvitationsInput = {
   status?: $Enums.AdminStatus
   createdAt?: Date | string
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutAdminInput
+  reviews?: Prisma.SurveyResponseUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type AdminCreateOrConnectWithoutInvitationsInput = {
@@ -459,6 +489,7 @@ export type AdminUpdateWithoutInvitationsInput = {
   status?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notifications?: Prisma.NotificationUpdateManyWithoutAdminNestedInput
+  reviews?: Prisma.SurveyResponseUpdateManyWithoutReviewedByNestedInput
 }
 
 export type AdminUncheckedUpdateWithoutInvitationsInput = {
@@ -470,6 +501,7 @@ export type AdminUncheckedUpdateWithoutInvitationsInput = {
   status?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutAdminNestedInput
+  reviews?: Prisma.SurveyResponseUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type AdminCreateWithoutNotificationsInput = {
@@ -481,6 +513,7 @@ export type AdminCreateWithoutNotificationsInput = {
   status?: $Enums.AdminStatus
   createdAt?: Date | string
   invitations?: Prisma.AdminInviteCreateNestedManyWithoutInvitedByInput
+  reviews?: Prisma.SurveyResponseCreateNestedManyWithoutReviewedByInput
 }
 
 export type AdminUncheckedCreateWithoutNotificationsInput = {
@@ -492,6 +525,7 @@ export type AdminUncheckedCreateWithoutNotificationsInput = {
   status?: $Enums.AdminStatus
   createdAt?: Date | string
   invitations?: Prisma.AdminInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  reviews?: Prisma.SurveyResponseUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type AdminCreateOrConnectWithoutNotificationsInput = {
@@ -519,6 +553,7 @@ export type AdminUpdateWithoutNotificationsInput = {
   status?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitations?: Prisma.AdminInviteUpdateManyWithoutInvitedByNestedInput
+  reviews?: Prisma.SurveyResponseUpdateManyWithoutReviewedByNestedInput
 }
 
 export type AdminUncheckedUpdateWithoutNotificationsInput = {
@@ -530,6 +565,71 @@ export type AdminUncheckedUpdateWithoutNotificationsInput = {
   status?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitations?: Prisma.AdminInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  reviews?: Prisma.SurveyResponseUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type AdminCreateWithoutReviewsInput = {
+  id?: string
+  email: string
+  name: string
+  password: string
+  role?: $Enums.AdminRole
+  status?: $Enums.AdminStatus
+  createdAt?: Date | string
+  invitations?: Prisma.AdminInviteCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutAdminInput
+}
+
+export type AdminUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  email: string
+  name: string
+  password: string
+  role?: $Enums.AdminRole
+  status?: $Enums.AdminStatus
+  createdAt?: Date | string
+  invitations?: Prisma.AdminInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type AdminCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.AdminWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminCreateWithoutReviewsInput, Prisma.AdminUncheckedCreateWithoutReviewsInput>
+}
+
+export type AdminUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.AdminUpdateWithoutReviewsInput, Prisma.AdminUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.AdminCreateWithoutReviewsInput, Prisma.AdminUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.AdminWhereInput
+}
+
+export type AdminUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.AdminWhereInput
+  data: Prisma.XOR<Prisma.AdminUpdateWithoutReviewsInput, Prisma.AdminUncheckedUpdateWithoutReviewsInput>
+}
+
+export type AdminUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  status?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invitations?: Prisma.AdminInviteUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutAdminNestedInput
+}
+
+export type AdminUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  status?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invitations?: Prisma.AdminInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutAdminNestedInput
 }
 
 
@@ -540,11 +640,13 @@ export type AdminUncheckedUpdateWithoutNotificationsInput = {
 export type AdminCountOutputType = {
   invitations: number
   notifications: number
+  reviews: number
 }
 
 export type AdminCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invitations?: boolean | AdminCountOutputTypeCountInvitationsArgs
   notifications?: boolean | AdminCountOutputTypeCountNotificationsArgs
+  reviews?: boolean | AdminCountOutputTypeCountReviewsArgs
 }
 
 /**
@@ -571,6 +673,13 @@ export type AdminCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.T
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * AdminCountOutputType without action
+ */
+export type AdminCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SurveyResponseWhereInput
+}
+
 
 export type AdminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -582,6 +691,7 @@ export type AdminSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   invitations?: boolean | Prisma.Admin$invitationsArgs<ExtArgs>
   notifications?: boolean | Prisma.Admin$notificationsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Admin$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["admin"]>
 
@@ -619,6 +729,7 @@ export type AdminOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type AdminInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invitations?: boolean | Prisma.Admin$invitationsArgs<ExtArgs>
   notifications?: boolean | Prisma.Admin$notificationsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Admin$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdminIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -629,6 +740,7 @@ export type $AdminPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     invitations: Prisma.$AdminInvitePayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    reviews: Prisma.$SurveyResponsePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1034,6 +1146,7 @@ export interface Prisma__AdminClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   invitations<T extends Prisma.Admin$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.Admin$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.Admin$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admin$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SurveyResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1508,6 +1621,30 @@ export type Admin$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Admin.reviews
+ */
+export type Admin$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SurveyResponse
+   */
+  select?: Prisma.SurveyResponseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SurveyResponse
+   */
+  omit?: Prisma.SurveyResponseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SurveyResponseInclude<ExtArgs> | null
+  where?: Prisma.SurveyResponseWhereInput
+  orderBy?: Prisma.SurveyResponseOrderByWithRelationInput | Prisma.SurveyResponseOrderByWithRelationInput[]
+  cursor?: Prisma.SurveyResponseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SurveyResponseScalarFieldEnum | Prisma.SurveyResponseScalarFieldEnum[]
 }
 
 /**

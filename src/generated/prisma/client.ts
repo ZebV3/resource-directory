@@ -66,3 +66,28 @@ export type Survey = Prisma.SurveyModel
  * 
  */
 export type SurveyField = Prisma.SurveyFieldModel
+/**
+ * Model SurveyFieldOption
+ * 
+ */
+export type SurveyFieldOption = Prisma.SurveyFieldOptionModel
+/**
+ * Model SurveyVersion
+ * 
+ */
+export type SurveyVersion = Prisma.SurveyVersionModel
+/**
+ * Model SurveyResponse
+ * 
+ */
+export type SurveyResponse = Prisma.SurveyResponseModel
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model Resource
+ * 
+ */
+export type Resource = Prisma.ResourceModel

@@ -207,6 +207,8 @@ export type SurveyWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Survey"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Survey"> | Date | string
   fields?: Prisma.SurveyFieldListRelationFilter
+  versions?: Prisma.SurveyVersionListRelationFilter
+  responses?: Prisma.SurveyResponseListRelationFilter
 }
 
 export type SurveyOrderByWithRelationInput = {
@@ -219,6 +221,8 @@ export type SurveyOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   fields?: Prisma.SurveyFieldOrderByRelationAggregateInput
+  versions?: Prisma.SurveyVersionOrderByRelationAggregateInput
+  responses?: Prisma.SurveyResponseOrderByRelationAggregateInput
 }
 
 export type SurveyWhereUniqueInput = Prisma.AtLeast<{
@@ -234,6 +238,8 @@ export type SurveyWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Survey"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Survey"> | Date | string
   fields?: Prisma.SurveyFieldListRelationFilter
+  versions?: Prisma.SurveyVersionListRelationFilter
+  responses?: Prisma.SurveyResponseListRelationFilter
 }, "id">
 
 export type SurveyOrderByWithAggregationInput = {
@@ -274,6 +280,8 @@ export type SurveyCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   fields?: Prisma.SurveyFieldCreateNestedManyWithoutSurveyInput
+  versions?: Prisma.SurveyVersionCreateNestedManyWithoutSurveyInput
+  responses?: Prisma.SurveyResponseCreateNestedManyWithoutSurveyInput
 }
 
 export type SurveyUncheckedCreateInput = {
@@ -286,6 +294,8 @@ export type SurveyUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   fields?: Prisma.SurveyFieldUncheckedCreateNestedManyWithoutSurveyInput
+  versions?: Prisma.SurveyVersionUncheckedCreateNestedManyWithoutSurveyInput
+  responses?: Prisma.SurveyResponseUncheckedCreateNestedManyWithoutSurveyInput
 }
 
 export type SurveyUpdateInput = {
@@ -298,6 +308,8 @@ export type SurveyUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fields?: Prisma.SurveyFieldUpdateManyWithoutSurveyNestedInput
+  versions?: Prisma.SurveyVersionUpdateManyWithoutSurveyNestedInput
+  responses?: Prisma.SurveyResponseUpdateManyWithoutSurveyNestedInput
 }
 
 export type SurveyUncheckedUpdateInput = {
@@ -310,6 +322,8 @@ export type SurveyUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fields?: Prisma.SurveyFieldUncheckedUpdateManyWithoutSurveyNestedInput
+  versions?: Prisma.SurveyVersionUncheckedUpdateManyWithoutSurveyNestedInput
+  responses?: Prisma.SurveyResponseUncheckedUpdateManyWithoutSurveyNestedInput
 }
 
 export type SurveyCreateManyInput = {
@@ -401,6 +415,34 @@ export type SurveyUpdateOneRequiredWithoutFieldsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SurveyUpdateToOneWithWhereWithoutFieldsInput, Prisma.SurveyUpdateWithoutFieldsInput>, Prisma.SurveyUncheckedUpdateWithoutFieldsInput>
 }
 
+export type SurveyCreateNestedOneWithoutVersionsInput = {
+  create?: Prisma.XOR<Prisma.SurveyCreateWithoutVersionsInput, Prisma.SurveyUncheckedCreateWithoutVersionsInput>
+  connectOrCreate?: Prisma.SurveyCreateOrConnectWithoutVersionsInput
+  connect?: Prisma.SurveyWhereUniqueInput
+}
+
+export type SurveyUpdateOneRequiredWithoutVersionsNestedInput = {
+  create?: Prisma.XOR<Prisma.SurveyCreateWithoutVersionsInput, Prisma.SurveyUncheckedCreateWithoutVersionsInput>
+  connectOrCreate?: Prisma.SurveyCreateOrConnectWithoutVersionsInput
+  upsert?: Prisma.SurveyUpsertWithoutVersionsInput
+  connect?: Prisma.SurveyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SurveyUpdateToOneWithWhereWithoutVersionsInput, Prisma.SurveyUpdateWithoutVersionsInput>, Prisma.SurveyUncheckedUpdateWithoutVersionsInput>
+}
+
+export type SurveyCreateNestedOneWithoutResponsesInput = {
+  create?: Prisma.XOR<Prisma.SurveyCreateWithoutResponsesInput, Prisma.SurveyUncheckedCreateWithoutResponsesInput>
+  connectOrCreate?: Prisma.SurveyCreateOrConnectWithoutResponsesInput
+  connect?: Prisma.SurveyWhereUniqueInput
+}
+
+export type SurveyUpdateOneRequiredWithoutResponsesNestedInput = {
+  create?: Prisma.XOR<Prisma.SurveyCreateWithoutResponsesInput, Prisma.SurveyUncheckedCreateWithoutResponsesInput>
+  connectOrCreate?: Prisma.SurveyCreateOrConnectWithoutResponsesInput
+  upsert?: Prisma.SurveyUpsertWithoutResponsesInput
+  connect?: Prisma.SurveyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SurveyUpdateToOneWithWhereWithoutResponsesInput, Prisma.SurveyUpdateWithoutResponsesInput>, Prisma.SurveyUncheckedUpdateWithoutResponsesInput>
+}
+
 export type SurveyCreateWithoutFieldsInput = {
   id?: string
   title: string
@@ -410,6 +452,8 @@ export type SurveyCreateWithoutFieldsInput = {
   terms: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  versions?: Prisma.SurveyVersionCreateNestedManyWithoutSurveyInput
+  responses?: Prisma.SurveyResponseCreateNestedManyWithoutSurveyInput
 }
 
 export type SurveyUncheckedCreateWithoutFieldsInput = {
@@ -421,6 +465,8 @@ export type SurveyUncheckedCreateWithoutFieldsInput = {
   terms: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  versions?: Prisma.SurveyVersionUncheckedCreateNestedManyWithoutSurveyInput
+  responses?: Prisma.SurveyResponseUncheckedCreateNestedManyWithoutSurveyInput
 }
 
 export type SurveyCreateOrConnectWithoutFieldsInput = {
@@ -448,6 +494,8 @@ export type SurveyUpdateWithoutFieldsInput = {
   terms?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versions?: Prisma.SurveyVersionUpdateManyWithoutSurveyNestedInput
+  responses?: Prisma.SurveyResponseUpdateManyWithoutSurveyNestedInput
 }
 
 export type SurveyUncheckedUpdateWithoutFieldsInput = {
@@ -459,6 +507,144 @@ export type SurveyUncheckedUpdateWithoutFieldsInput = {
   terms?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versions?: Prisma.SurveyVersionUncheckedUpdateManyWithoutSurveyNestedInput
+  responses?: Prisma.SurveyResponseUncheckedUpdateManyWithoutSurveyNestedInput
+}
+
+export type SurveyCreateWithoutVersionsInput = {
+  id?: string
+  title: string
+  openMessage: string
+  closeMessage: string
+  isPublished?: boolean
+  terms: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  fields?: Prisma.SurveyFieldCreateNestedManyWithoutSurveyInput
+  responses?: Prisma.SurveyResponseCreateNestedManyWithoutSurveyInput
+}
+
+export type SurveyUncheckedCreateWithoutVersionsInput = {
+  id?: string
+  title: string
+  openMessage: string
+  closeMessage: string
+  isPublished?: boolean
+  terms: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  fields?: Prisma.SurveyFieldUncheckedCreateNestedManyWithoutSurveyInput
+  responses?: Prisma.SurveyResponseUncheckedCreateNestedManyWithoutSurveyInput
+}
+
+export type SurveyCreateOrConnectWithoutVersionsInput = {
+  where: Prisma.SurveyWhereUniqueInput
+  create: Prisma.XOR<Prisma.SurveyCreateWithoutVersionsInput, Prisma.SurveyUncheckedCreateWithoutVersionsInput>
+}
+
+export type SurveyUpsertWithoutVersionsInput = {
+  update: Prisma.XOR<Prisma.SurveyUpdateWithoutVersionsInput, Prisma.SurveyUncheckedUpdateWithoutVersionsInput>
+  create: Prisma.XOR<Prisma.SurveyCreateWithoutVersionsInput, Prisma.SurveyUncheckedCreateWithoutVersionsInput>
+  where?: Prisma.SurveyWhereInput
+}
+
+export type SurveyUpdateToOneWithWhereWithoutVersionsInput = {
+  where?: Prisma.SurveyWhereInput
+  data: Prisma.XOR<Prisma.SurveyUpdateWithoutVersionsInput, Prisma.SurveyUncheckedUpdateWithoutVersionsInput>
+}
+
+export type SurveyUpdateWithoutVersionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  openMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  closeMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fields?: Prisma.SurveyFieldUpdateManyWithoutSurveyNestedInput
+  responses?: Prisma.SurveyResponseUpdateManyWithoutSurveyNestedInput
+}
+
+export type SurveyUncheckedUpdateWithoutVersionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  openMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  closeMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fields?: Prisma.SurveyFieldUncheckedUpdateManyWithoutSurveyNestedInput
+  responses?: Prisma.SurveyResponseUncheckedUpdateManyWithoutSurveyNestedInput
+}
+
+export type SurveyCreateWithoutResponsesInput = {
+  id?: string
+  title: string
+  openMessage: string
+  closeMessage: string
+  isPublished?: boolean
+  terms: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  fields?: Prisma.SurveyFieldCreateNestedManyWithoutSurveyInput
+  versions?: Prisma.SurveyVersionCreateNestedManyWithoutSurveyInput
+}
+
+export type SurveyUncheckedCreateWithoutResponsesInput = {
+  id?: string
+  title: string
+  openMessage: string
+  closeMessage: string
+  isPublished?: boolean
+  terms: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  fields?: Prisma.SurveyFieldUncheckedCreateNestedManyWithoutSurveyInput
+  versions?: Prisma.SurveyVersionUncheckedCreateNestedManyWithoutSurveyInput
+}
+
+export type SurveyCreateOrConnectWithoutResponsesInput = {
+  where: Prisma.SurveyWhereUniqueInput
+  create: Prisma.XOR<Prisma.SurveyCreateWithoutResponsesInput, Prisma.SurveyUncheckedCreateWithoutResponsesInput>
+}
+
+export type SurveyUpsertWithoutResponsesInput = {
+  update: Prisma.XOR<Prisma.SurveyUpdateWithoutResponsesInput, Prisma.SurveyUncheckedUpdateWithoutResponsesInput>
+  create: Prisma.XOR<Prisma.SurveyCreateWithoutResponsesInput, Prisma.SurveyUncheckedCreateWithoutResponsesInput>
+  where?: Prisma.SurveyWhereInput
+}
+
+export type SurveyUpdateToOneWithWhereWithoutResponsesInput = {
+  where?: Prisma.SurveyWhereInput
+  data: Prisma.XOR<Prisma.SurveyUpdateWithoutResponsesInput, Prisma.SurveyUncheckedUpdateWithoutResponsesInput>
+}
+
+export type SurveyUpdateWithoutResponsesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  openMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  closeMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fields?: Prisma.SurveyFieldUpdateManyWithoutSurveyNestedInput
+  versions?: Prisma.SurveyVersionUpdateManyWithoutSurveyNestedInput
+}
+
+export type SurveyUncheckedUpdateWithoutResponsesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  openMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  closeMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fields?: Prisma.SurveyFieldUncheckedUpdateManyWithoutSurveyNestedInput
+  versions?: Prisma.SurveyVersionUncheckedUpdateManyWithoutSurveyNestedInput
 }
 
 
@@ -468,10 +654,14 @@ export type SurveyUncheckedUpdateWithoutFieldsInput = {
 
 export type SurveyCountOutputType = {
   fields: number
+  versions: number
+  responses: number
 }
 
 export type SurveyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fields?: boolean | SurveyCountOutputTypeCountFieldsArgs
+  versions?: boolean | SurveyCountOutputTypeCountVersionsArgs
+  responses?: boolean | SurveyCountOutputTypeCountResponsesArgs
 }
 
 /**
@@ -491,6 +681,20 @@ export type SurveyCountOutputTypeCountFieldsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.SurveyFieldWhereInput
 }
 
+/**
+ * SurveyCountOutputType without action
+ */
+export type SurveyCountOutputTypeCountVersionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SurveyVersionWhereInput
+}
+
+/**
+ * SurveyCountOutputType without action
+ */
+export type SurveyCountOutputTypeCountResponsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SurveyResponseWhereInput
+}
+
 
 export type SurveySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -502,6 +706,8 @@ export type SurveySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   fields?: boolean | Prisma.Survey$fieldsArgs<ExtArgs>
+  versions?: boolean | Prisma.Survey$versionsArgs<ExtArgs>
+  responses?: boolean | Prisma.Survey$responsesArgs<ExtArgs>
   _count?: boolean | Prisma.SurveyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["survey"]>
 
@@ -541,6 +747,8 @@ export type SurveySelectScalar = {
 export type SurveyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "openMessage" | "closeMessage" | "isPublished" | "terms" | "createdAt" | "updatedAt", ExtArgs["result"]["survey"]>
 export type SurveyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fields?: boolean | Prisma.Survey$fieldsArgs<ExtArgs>
+  versions?: boolean | Prisma.Survey$versionsArgs<ExtArgs>
+  responses?: boolean | Prisma.Survey$responsesArgs<ExtArgs>
   _count?: boolean | Prisma.SurveyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SurveyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -550,6 +758,8 @@ export type $SurveyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Survey"
   objects: {
     fields: Prisma.$SurveyFieldPayload<ExtArgs>[]
+    versions: Prisma.$SurveyVersionPayload<ExtArgs>[]
+    responses: Prisma.$SurveyResponsePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -955,6 +1165,8 @@ readonly fields: SurveyFieldRefs;
 export interface Prisma__SurveyClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   fields<T extends Prisma.Survey$fieldsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Survey$fieldsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SurveyFieldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  versions<T extends Prisma.Survey$versionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Survey$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SurveyVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  responses<T extends Prisma.Survey$responsesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Survey$responsesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SurveyResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1406,6 +1618,54 @@ export type Survey$fieldsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SurveyFieldScalarFieldEnum | Prisma.SurveyFieldScalarFieldEnum[]
+}
+
+/**
+ * Survey.versions
+ */
+export type Survey$versionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SurveyVersion
+   */
+  select?: Prisma.SurveyVersionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SurveyVersion
+   */
+  omit?: Prisma.SurveyVersionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SurveyVersionInclude<ExtArgs> | null
+  where?: Prisma.SurveyVersionWhereInput
+  orderBy?: Prisma.SurveyVersionOrderByWithRelationInput | Prisma.SurveyVersionOrderByWithRelationInput[]
+  cursor?: Prisma.SurveyVersionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SurveyVersionScalarFieldEnum | Prisma.SurveyVersionScalarFieldEnum[]
+}
+
+/**
+ * Survey.responses
+ */
+export type Survey$responsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SurveyResponse
+   */
+  select?: Prisma.SurveyResponseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SurveyResponse
+   */
+  omit?: Prisma.SurveyResponseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SurveyResponseInclude<ExtArgs> | null
+  where?: Prisma.SurveyResponseWhereInput
+  orderBy?: Prisma.SurveyResponseOrderByWithRelationInput | Prisma.SurveyResponseOrderByWithRelationInput[]
+  cursor?: Prisma.SurveyResponseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SurveyResponseScalarFieldEnum | Prisma.SurveyResponseScalarFieldEnum[]
 }
 
 /**
