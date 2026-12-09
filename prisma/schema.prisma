@@ -1,0 +1,49 @@
+enum AdminRole {
+    SUPER_ADMIN
+    ADMIN
+}
+enum AdminStatus {
+    ACTIVE
+    INACTIVE
+}
+enum NotificationType {
+    ADMIN_ADDED
+}
+enum FieldType {
+    NUMBER
+    PHONE
+    SHORT_TEXT
+    LONG_TEXT
+    EMAIL
+    URL
+    RADIO
+    MULTI_SELECT
+    DROPDOWN
+    TIME
+    IMAGE
+}
+enum ResponseStatus {
+    PENDING
+    APPROVED
+    REJECTED
+}
+
+model Admin {
+    id String @id @default(cuid())
+    email String @unique
+    name String
+    password String
+    role AdminRole @default(ADMIN)
+    status AdminStatus @default(ACTIVE)
+    createdAt DateTime @default(now())
+}
+model AdminInvite {
+    id String @id @default(cuid())
+    email String
+    token String @unique
+    expiresAt DateTime
+    UsedAt DateTime
+    createdAt DateTime
+    invitedById String
+    invitedBy Admin @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+}
