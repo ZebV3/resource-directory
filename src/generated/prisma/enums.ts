@@ -45,7 +45,8 @@ export const FieldType = {
   TIME: 'TIME',
   IMAGE: 'IMAGE',
   SECTION_HEADING: 'SECTION_HEADING',
-  DAY_OF_WEEK: 'DAY_OF_WEEK'
+  DAY_OF_WEEK: 'DAY_OF_WEEK',
+  TERMS: 'TERMS'
 } as const
 
 export type FieldType = (typeof FieldType)[keyof typeof FieldType]

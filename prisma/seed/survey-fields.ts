@@ -87,4 +87,12 @@ export const surveyFields: FieldSeed[] = [
             'Laboratory on site','Geriatrics', 'Pediatrics', 'Adolescents', 'Medicare Annual Wellness Visits',
             'Preventive Screenings', 'Telehealth', 'Care Coordination']
     },
+
+    // section 6
+    section('section_additional', 'Additional Information'),
+    {key: 'additional_info', label: 'Is there anything else about your practice, providers, or services that you would like us to know?', type: 'LONG_TEXT', required: true, allowNA: true, cardDetails: 'DESCRIPTION'},
+
+    // Section 7
+    section('section_terms', 'Terns and Conditions'),
+    {key: 'terms_agreement', label: '', type: 'TERMS', required: true}
 ]
