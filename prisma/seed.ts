@@ -66,3 +66,14 @@ async function seedSurveyResponses() {
         }
     });
 }
+
+async function main() {
+    await seedAdmin();
+    await seedCategories();
+    await seedSurveyResponses();
+    console.log('DB seed completed');
+}
+
+main().catch((error: unknown) => {
+    console.error(error);
+}).finally(() => prisma.$disconnect());
