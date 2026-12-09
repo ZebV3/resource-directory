@@ -29,6 +29,7 @@ enum FieldType {
     DROPDOWN
     TIME
     IMAGE
+    SECTION_HEADING
 }
 enum ResponseStatus {
     PENDING
@@ -93,6 +94,7 @@ model Survey {
     updatedAt DateTime @updatedAt
 
     fields SurveyField[]
+    versions SurveyVersion[]
 }
 model SurveyField {
     id String @id @default(cuid())
@@ -105,4 +107,34 @@ model SurveyField {
     placeholder String?
     surveyId String
     survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+}
+model SurveyVersion {
+    id String @id @default(cuid())
+    version Int
+    versionDefinition Json
+    createdAt DateTime @default(now())
+    surveyId String
+    survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+}
+model SurveyResponse {
+    id String @id @default(cuid())
+    responses Json
+    imageUrl String?
+    status ResponseStatus @default(PENDING)
+    submittedAt DateTime @default(now())
+    reviewedAt DateTime?
+    surveyId String
+    survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+    reviewedById String?
+    reviewedBy Admin? @relation(fields: [reviewedById], references: [id], onDelete: Cascade)
+}
+model Category {
+    id String @id @default(cuid())
+    name String @unique
+}
+model Resource {
+    id String @id @default(cuid())
+    name String
+    address String
+    imageUrl 
 }
