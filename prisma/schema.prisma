@@ -35,6 +35,19 @@ enum ResponseStatus {
     APPROVED
     REJECTED
 }
+enum CardDetails {
+    NAME
+    CATEGORY
+    DESCRIPTION
+    ADDRESS
+    PHONE
+    WEBSITE
+    HOURS
+    STATUS
+    AGE_RANGE
+    WAIT_TIME
+    DISTANCE
+}
 
 model Admin {
     id String @id @default(cuid())
