@@ -107,6 +107,7 @@ model SurveyField {
     label String
     required Boolean @default(false)
     allowNA Boolean @default(false)
+    allowOther Boolean @default(false)
     cardDetails CardDetails @default(EMPTY)
     position Int
     placeholder String?

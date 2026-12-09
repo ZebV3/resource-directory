@@ -6,6 +6,7 @@ export type FieldSeed = {
     type: FieldType;
     required?: boolean;
     allowNA?: boolean;
+    allowOther?: boolean;
     cardDetails?: CardDetails;
     options?: string[]
 }
@@ -57,6 +58,15 @@ export const surveyFields: FieldSeed[] = [
     {key: 'hours_start_time', label: 'Office Hours Start Time', type: 'TIME', required: true, cardDetails: 'HOURS'},
     {key: 'hours_end_time', label: 'Office Hours End Time', type: 'TIME', required: true, cardDetails: 'HOURS'},
     {key: 'time_zone', label: 'Time Zone', type: 'DROPDOWN', required: true, options: ['Eastern Time (ET)', 'Central Time (CT)', 'Pacific Time (PT)']},
-    {key: 'age_range', label: 'Age/Age Range of Patients', type: 'MULTI_SELECT', required: true, allowNA: true, cardDetails: 'AGE_RANGE', options: ['Children Under 5', 'Children 5+', 'Adolescents', 'Adults', 'Older Adults', 'All Ages']},
-    {key: 'image', label: 'Image', type: 'IMAGE', cardDetails: 'IMAGE'}
+    {key: 'age_range', label: 'Age/Age Range of Patients', type: 'MULTI_SELECT', required: true, allowNA: true, allowOther: true, cardDetails: 'AGE_RANGE', options: ['Children Under 5', 'Children 5+', 'Adolescents', 'Adults', 'Older Adults', 'All Ages']},
+    {key: 'image', label: 'Image', type: 'IMAGE', cardDetails: 'IMAGE'},
+
+    // Section2
+    section('section_appointments', 'New Patients and Appointments'),
+    {key: 'accepting_new_patients', label: 'Are you currently accepting new patients?', type: 'DROPDOWN', required: true, allowOther: true, options: ['Yes', 'No', 'Unsure']},
+    {key: 'new_patient_availability', label: 'What is your typical availability for a new-patient appointment?', type: 'DROPDOWN', required: true, allowOther: true, options: ['Same week', '1 to 2 weeks', '2 to 4 weeks', 'More than 1 month']},
+    {key: 'same_day_appointments', label: 'Do you offer same-day appointments for established patients?', type: 'DROPDOWN', required: true, options: ['Yes', 'No', 'Sometimes']},
+    {key: 'online_scheduling', label: 'Do you offer online appointment scheduling?', type: 'DROPDOWN', required: true, options: ['Yes', 'No']},
+    {key: 'average_wait', label: 'Average Waiting Time', type: 'DROPDOWN', cardDetails: 'WAIT_TIME', options: ['Under 15 minutes', '15 to 30 minutes', '30 to 60 minutes', 'Over 60 minutes']},
+    
 ]
