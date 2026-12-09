@@ -1,3 +1,11 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+datasource db {
+  provider = "postgresql"
+}
+
 enum AdminRole {
     SUPER_ADMIN
     ADMIN
@@ -36,6 +44,8 @@ model Admin {
     role AdminRole @default(ADMIN)
     status AdminStatus @default(ACTIVE)
     createdAt DateTime @default(now())
+
+    invitations AdminInvite[]
 }
 model AdminInvite {
     id String @id @default(cuid())
