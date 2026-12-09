@@ -62,6 +62,7 @@ model Admin {
 
     invitations AdminInvite[]
     notifications Notification[]
+    reviews SurveyResponse[]
 }
 model AdminInvite {
     id String @id @default(cuid())
@@ -95,6 +96,7 @@ model Survey {
 
     fields SurveyField[]
     versions SurveyVersion[]
+    responses SurveyResponse[]
 }
 model SurveyField {
     id String @id @default(cuid())
@@ -115,10 +117,13 @@ model SurveyVersion {
     createdAt DateTime @default(now())
     surveyId String
     survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+    responses SurveyResponse[]
+    resources Resource[]
 }
 model SurveyResponse {
     id String @id @default(cuid())
-    responses Json
+    answers Json
     imageUrl String?
     status ResponseStatus @default(PENDING)
     submittedAt DateTime @default(now())
@@ -127,14 +132,30 @@ model SurveyResponse {
     survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
     reviewedById String?
     reviewedBy Admin? @relation(fields: [reviewedById], references: [id], onDelete: Cascade)
+    versionId String
+    version SurveyVersion  @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+    resource Resource?
 }
 model Category {
     id String @id @default(cuid())
     name String @unique
+
+    resources Resource[]
 }
 model Resource {
     id String @id @default(cuid())
     name String
     address String
-    imageUrl 
+    imageUrl String?
+    answers Json
+    isActive Boolean @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    versionId String
+    version SurveyVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+    surveyResponseId String? @unique
+    surveyResponse SurveyResponse? @relation(fields: [surveyResponseId], references: [id], onDelete: Cascade)
+    
+    categories Category[]
 }
