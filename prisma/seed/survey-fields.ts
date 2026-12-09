@@ -74,5 +74,9 @@ export const surveyFields: FieldSeed[] = [
     {key: 'insurance', label: 'Which insurance plans do you accept? Select all that apply.', type: 'MULTI_SELECT', required: true, allowNA: true, allowOther: true, 
         options: [ 'Aetna', 'Blue Cross Blue Shield', 'CareFirst BlueCross BlueShield', 'Cigna', 'Humana', 'Kaiser Permanente', 'Medicare', 'Medicaid', 'UnitedHealthcare', 'TRICARE']
     },
+
+    // Section 4
+    {key: 'languages', label: 'Which languages are available to patients at your practice? Select all that apply.', type: 'MULTI_SELECT', required: true, allowNA: true, allowOther: true, options: ['English', 'Spanish', 'Korean', 'Chinese', 'French']},
+
     
 ]
