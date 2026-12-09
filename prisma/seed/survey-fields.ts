@@ -76,7 +76,15 @@ export const surveyFields: FieldSeed[] = [
     },
 
     // Section 4
+    section('section_languages', 'Languages'),
     {key: 'languages', label: 'Which languages are available to patients at your practice? Select all that apply.', type: 'MULTI_SELECT', required: true, allowNA: true, allowOther: true, options: ['English', 'Spanish', 'Korean', 'Chinese', 'French']},
 
-    
+    // Section 5
+    section('section_services', 'Services and Capabilities'),
+    {key: 'services', label: 'Which services or capabilities are available through your practice? Select all that apply.', type: 'MULTI_SELECT', required: true, allowNA: true, allowOther: true, 
+        options: [
+            'Women\'s Health', 'Men\'s Health', 'Chronic Disease Management', 'X-ray on site',
+            'Laboratory on site','Geriatrics', 'Pediatrics', 'Adolescents', 'Medicare Annual Wellness Visits',
+            'Preventive Screenings', 'Telehealth', 'Care Coordination']
+    },
 ]
