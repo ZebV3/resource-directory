@@ -1323,6 +1323,8 @@ export const ResourceScalarFieldEnum = {
   name: 'name',
   address: 'address',
   imageUrl: 'imageUrl',
+  latitude: 'latitude',
+  longitude: 'longitude',
   answers: 'answers',
   isActive: 'isActive',
   createdAt: 'createdAt',

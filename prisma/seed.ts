@@ -2,6 +2,7 @@ import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 import { categoryNames, closeMessage, openMessage, surveyFields, surveyTitle, terms } from "./seed/survey-fields";
+import { resourceSamples } from "./seed/resource-sample";
 
 const conn = new PrismaPg({connectionString: process.env.DATABASE_URL});
 const prisma = new PrismaClient({adapter: conn});
@@ -34,7 +35,7 @@ async function seedCategories() {
     }
 }
 
-async function seedSurveyResponses() {
+async function seedSurveyResources() {
     const existing = await prisma.survey.findFirst({where: {title: surveyTitle}});
     if (existing) {
         console.log('Record exists');
@@ -65,12 +66,34 @@ async function seedSurveyResponses() {
             }
         }
     });
+
+    const versiom = await prisma.surveyVersion.create({
+        data: {
+            surveyId: survey.id,
+            version: 1,
+            versionDefinition: {title: surveyTitle, openMessage, closeMessage, terms, fields: surveyFields}
+        }
+    });
+
+    for (const resource of resourceSamples) {
+        await prisma.resource.create({
+            data: {
+                name: resource.name,
+                address: resource.address,
+                latitude: resource.latitude,
+                longitude: resource.longitude,
+                answers: resource.answers,
+                versionId: versiom.id,
+                categories: {connect: resource.categories.map((name) => ({name}))}
+            }
+        });
+    }
 }
 
 async function main() {
     await seedAdmin();
     await seedCategories();
-    await seedSurveyResponses();
+    await seedSurveyResources();
     console.log('DB seed completed');
 }
 

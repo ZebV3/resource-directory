@@ -162,6 +162,8 @@ model Resource {
     name String
     address String
     imageUrl String?
+    latitude Float?
+    longitude Float?
     answers Json
     isActive Boolean @default(true)
     createdAt DateTime @default(now())

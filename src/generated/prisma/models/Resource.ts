@@ -20,8 +20,20 @@ export type ResourceModel = runtime.Types.Result.DefaultSelection<Prisma.$Resour
 
 export type AggregateResource = {
   _count: ResourceCountAggregateOutputType | null
+  _avg: ResourceAvgAggregateOutputType | null
+  _sum: ResourceSumAggregateOutputType | null
   _min: ResourceMinAggregateOutputType | null
   _max: ResourceMaxAggregateOutputType | null
+}
+
+export type ResourceAvgAggregateOutputType = {
+  latitude: number | null
+  longitude: number | null
+}
+
+export type ResourceSumAggregateOutputType = {
+  latitude: number | null
+  longitude: number | null
 }
 
 export type ResourceMinAggregateOutputType = {
@@ -29,6 +41,8 @@ export type ResourceMinAggregateOutputType = {
   name: string | null
   address: string | null
   imageUrl: string | null
+  latitude: number | null
+  longitude: number | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -41,6 +55,8 @@ export type ResourceMaxAggregateOutputType = {
   name: string | null
   address: string | null
   imageUrl: string | null
+  latitude: number | null
+  longitude: number | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +69,8 @@ export type ResourceCountAggregateOutputType = {
   name: number
   address: number
   imageUrl: number
+  latitude: number
+  longitude: number
   answers: number
   isActive: number
   createdAt: number
@@ -63,11 +81,23 @@ export type ResourceCountAggregateOutputType = {
 }
 
 
+export type ResourceAvgAggregateInputType = {
+  latitude?: true
+  longitude?: true
+}
+
+export type ResourceSumAggregateInputType = {
+  latitude?: true
+  longitude?: true
+}
+
 export type ResourceMinAggregateInputType = {
   id?: true
   name?: true
   address?: true
   imageUrl?: true
+  latitude?: true
+  longitude?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -80,6 +110,8 @@ export type ResourceMaxAggregateInputType = {
   name?: true
   address?: true
   imageUrl?: true
+  latitude?: true
+  longitude?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -92,6 +124,8 @@ export type ResourceCountAggregateInputType = {
   name?: true
   address?: true
   imageUrl?: true
+  latitude?: true
+  longitude?: true
   answers?: true
   isActive?: true
   createdAt?: true
@@ -139,6 +173,18 @@ export type ResourceAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ResourceAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ResourceSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ResourceMinAggregateInputType
@@ -169,6 +215,8 @@ export type ResourceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: ResourceCountAggregateInputType | true
+  _avg?: ResourceAvgAggregateInputType
+  _sum?: ResourceSumAggregateInputType
   _min?: ResourceMinAggregateInputType
   _max?: ResourceMaxAggregateInputType
 }
@@ -178,6 +226,8 @@ export type ResourceGroupByOutputType = {
   name: string
   address: string
   imageUrl: string | null
+  latitude: number | null
+  longitude: number | null
   answers: runtime.JsonValue
   isActive: boolean
   createdAt: Date
@@ -185,6 +235,8 @@ export type ResourceGroupByOutputType = {
   versionId: string
   surveyResponseId: string | null
   _count: ResourceCountAggregateOutputType | null
+  _avg: ResourceAvgAggregateOutputType | null
+  _sum: ResourceSumAggregateOutputType | null
   _min: ResourceMinAggregateOutputType | null
   _max: ResourceMaxAggregateOutputType | null
 }
@@ -212,6 +264,8 @@ export type ResourceWhereInput = {
   name?: Prisma.StringFilter<"Resource"> | string
   address?: Prisma.StringFilter<"Resource"> | string
   imageUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  latitude?: Prisma.FloatNullableFilter<"Resource"> | number | null
+  longitude?: Prisma.FloatNullableFilter<"Resource"> | number | null
   answers?: Prisma.JsonFilter<"Resource">
   isActive?: Prisma.BoolFilter<"Resource"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Resource"> | Date | string
@@ -228,6 +282,8 @@ export type ResourceOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   address?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   answers?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -248,6 +304,8 @@ export type ResourceWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Resource"> | string
   address?: Prisma.StringFilter<"Resource"> | string
   imageUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  latitude?: Prisma.FloatNullableFilter<"Resource"> | number | null
+  longitude?: Prisma.FloatNullableFilter<"Resource"> | number | null
   answers?: Prisma.JsonFilter<"Resource">
   isActive?: Prisma.BoolFilter<"Resource"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Resource"> | Date | string
@@ -263,6 +321,8 @@ export type ResourceOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   address?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   answers?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -270,8 +330,10 @@ export type ResourceOrderByWithAggregationInput = {
   versionId?: Prisma.SortOrder
   surveyResponseId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ResourceCountOrderByAggregateInput
+  _avg?: Prisma.ResourceAvgOrderByAggregateInput
   _max?: Prisma.ResourceMaxOrderByAggregateInput
   _min?: Prisma.ResourceMinOrderByAggregateInput
+  _sum?: Prisma.ResourceSumOrderByAggregateInput
 }
 
 export type ResourceScalarWhereWithAggregatesInput = {
@@ -282,6 +344,8 @@ export type ResourceScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Resource"> | string
   address?: Prisma.StringWithAggregatesFilter<"Resource"> | string
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
+  latitude?: Prisma.FloatNullableWithAggregatesFilter<"Resource"> | number | null
+  longitude?: Prisma.FloatNullableWithAggregatesFilter<"Resource"> | number | null
   answers?: Prisma.JsonWithAggregatesFilter<"Resource">
   isActive?: Prisma.BoolWithAggregatesFilter<"Resource"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Resource"> | Date | string
@@ -295,6 +359,8 @@ export type ResourceCreateInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -309,6 +375,8 @@ export type ResourceUncheckedCreateInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -323,6 +391,8 @@ export type ResourceUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -337,6 +407,8 @@ export type ResourceUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -351,6 +423,8 @@ export type ResourceCreateManyInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -364,6 +438,8 @@ export type ResourceUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -375,6 +451,8 @@ export type ResourceUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -403,6 +481,8 @@ export type ResourceCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   address?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
   answers?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -411,11 +491,18 @@ export type ResourceCountOrderByAggregateInput = {
   surveyResponseId?: Prisma.SortOrder
 }
 
+export type ResourceAvgOrderByAggregateInput = {
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+}
+
 export type ResourceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   address?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -428,11 +515,18 @@ export type ResourceMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   address?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   versionId?: Prisma.SortOrder
   surveyResponseId?: Prisma.SortOrder
+}
+
+export type ResourceSumOrderByAggregateInput = {
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type ResourceCreateNestedManyWithoutVersionInput = {
@@ -547,11 +641,21 @@ export type ResourceUncheckedUpdateManyWithoutCategoriesNestedInput = {
   deleteMany?: Prisma.ResourceScalarWhereInput | Prisma.ResourceScalarWhereInput[]
 }
 
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type ResourceCreateWithoutVersionInput = {
   id?: string
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -565,6 +669,8 @@ export type ResourceUncheckedCreateWithoutVersionInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -607,6 +713,8 @@ export type ResourceScalarWhereInput = {
   name?: Prisma.StringFilter<"Resource"> | string
   address?: Prisma.StringFilter<"Resource"> | string
   imageUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  latitude?: Prisma.FloatNullableFilter<"Resource"> | number | null
+  longitude?: Prisma.FloatNullableFilter<"Resource"> | number | null
   answers?: Prisma.JsonFilter<"Resource">
   isActive?: Prisma.BoolFilter<"Resource"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Resource"> | Date | string
@@ -620,6 +728,8 @@ export type ResourceCreateWithoutSurveyResponseInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -633,6 +743,8 @@ export type ResourceUncheckedCreateWithoutSurveyResponseInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -662,6 +774,8 @@ export type ResourceUpdateWithoutSurveyResponseInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -675,6 +789,8 @@ export type ResourceUncheckedUpdateWithoutSurveyResponseInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -688,6 +804,8 @@ export type ResourceCreateWithoutCategoriesInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -701,6 +819,8 @@ export type ResourceUncheckedCreateWithoutCategoriesInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -735,6 +855,8 @@ export type ResourceCreateManyVersionInput = {
   name: string
   address: string
   imageUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
   answers: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdAt?: Date | string
@@ -747,6 +869,8 @@ export type ResourceUpdateWithoutVersionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -760,6 +884,8 @@ export type ResourceUncheckedUpdateWithoutVersionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -773,6 +899,8 @@ export type ResourceUncheckedUpdateManyWithoutVersionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -785,6 +913,8 @@ export type ResourceUpdateWithoutCategoriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -798,6 +928,8 @@ export type ResourceUncheckedUpdateWithoutCategoriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -811,6 +943,8 @@ export type ResourceUncheckedUpdateManyWithoutCategoriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   answers?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -855,6 +989,8 @@ export type ResourceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   address?: boolean
   imageUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
   answers?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -872,6 +1008,8 @@ export type ResourceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   address?: boolean
   imageUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
   answers?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -887,6 +1025,8 @@ export type ResourceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   address?: boolean
   imageUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
   answers?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -902,6 +1042,8 @@ export type ResourceSelectScalar = {
   name?: boolean
   address?: boolean
   imageUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
   answers?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -910,7 +1052,7 @@ export type ResourceSelectScalar = {
   surveyResponseId?: boolean
 }
 
-export type ResourceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "address" | "imageUrl" | "answers" | "isActive" | "createdAt" | "updatedAt" | "versionId" | "surveyResponseId", ExtArgs["result"]["resource"]>
+export type ResourceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "address" | "imageUrl" | "latitude" | "longitude" | "answers" | "isActive" | "createdAt" | "updatedAt" | "versionId" | "surveyResponseId", ExtArgs["result"]["resource"]>
 export type ResourceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   version?: boolean | Prisma.SurveyVersionDefaultArgs<ExtArgs>
   surveyResponse?: boolean | Prisma.Resource$surveyResponseArgs<ExtArgs>
@@ -938,6 +1080,8 @@ export type $ResourcePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     address: string
     imageUrl: string | null
+    latitude: number | null
+    longitude: number | null
     answers: runtime.JsonValue
     isActive: boolean
     createdAt: Date
@@ -1374,6 +1518,8 @@ export interface ResourceFieldRefs {
   readonly name: Prisma.FieldRef<"Resource", 'String'>
   readonly address: Prisma.FieldRef<"Resource", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Resource", 'String'>
+  readonly latitude: Prisma.FieldRef<"Resource", 'Float'>
+  readonly longitude: Prisma.FieldRef<"Resource", 'Float'>
   readonly answers: Prisma.FieldRef<"Resource", 'Json'>
   readonly isActive: Prisma.FieldRef<"Resource", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Resource", 'DateTime'>
