@@ -36,6 +36,7 @@ enum ResponseStatus {
     REJECTED
 }
 enum CardDetails {
+    EMPTY
     NAME
     CATEGORY
     DESCRIPTION
@@ -59,14 +60,49 @@ model Admin {
     createdAt DateTime @default(now())
 
     invitations AdminInvite[]
+    notifications Notification[]
 }
 model AdminInvite {
     id String @id @default(cuid())
     email String
     token String @unique
     expiresAt DateTime
-    UsedAt DateTime
-    createdAt DateTime
+    UsedAt DateTime?
+    createdAt DateTime @default(now())
     invitedById String
     invitedBy Admin @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+}
+model Notification {
+    id String @id @default(cuid())
+    type NotificationType
+    message String
+    readAt DateTime?
+    createdAt DateTime @default(now())
+    adminId String
+    admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+}
+model Survey {
+    id String @id @default(cuid())
+    title String
+    openMessage String
+    closeMessage String
+    isPublished Boolean @default(false)
+    terms String
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    fields SurveyField[]
+}
+model SurveyField {
+    id String @id @default(cuid())
+    key String
+    type FieldType
+    label String
+    required Boolean @default(false)
+    cardDetails CardDetails @default(EMPTY)
+    position Int
+    placeholder String?
+    surveyId String
+    survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
 }
