@@ -5,3 +5,5 @@ export default auth((request) => {
     return Response.redirect(new URL("/login", request.nextUrl.origin));
   }
 });
+
+export const config = {matcher: ['/admin/:path']};

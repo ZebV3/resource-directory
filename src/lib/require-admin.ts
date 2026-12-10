@@ -12,7 +12,7 @@ export async function requireAdmin() {
         select: {id: true, email: true, name: true, role: true, status: true}
     });
 
-    if (!admin)
+    if (!admin || admin.status === 'INACTIVE')
         redirect ('/login')
     return admin;
 }
