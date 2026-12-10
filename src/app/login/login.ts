@@ -1,6 +1,7 @@
 "use server"
 
 import { signIn } from "@/auth"
+import { AuthError } from "next-auth";
 
 export async function loginSubmit(_previousState: string | undefined, formData: FormData) {
     try {
@@ -10,6 +11,9 @@ export async function loginSubmit(_previousState: string | undefined, formData: 
             redirectTo: '/admin'
         });
     } catch(error) {
-        return 'Invalid Email or Password';
+        if (error instanceof AuthError) 
+            return 'Invalid Email or Password';
+        
+        throw error;
     }
 }
