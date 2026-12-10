@@ -42,7 +42,7 @@ export const {handlers, auth, signIn, signOut} = NextAuth({
             return token;
         },
         session({session, token}) {
-            session.user = token.id;
+            session.user.id = token.id;
             session.user.role = token.role;
             return session;
         }

@@ -1,4 +1,5 @@
 import type { DefaultSession } from "next-auth";
+import "next-auth/jwt"; 
 import type { AdminRole } from "@/generated/prisma/client";
 
 declare module "next-auth" {
