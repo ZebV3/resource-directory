@@ -10,6 +10,6 @@ export async function loginSubmit(_previousState: string | undefined, formData: 
             redirectTo: '/admin'
         });
     } catch(error) {
-        return 'Invalid Email or Passowrd';
+        return 'Invalid Email or Password';
     }
 }
